@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علي الأدوية الزراعية - متجرك الزراعي المتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --secondary: #FF9800;
+            --dark: #1B5E20;
+            --light: #F1F8E9;
+            --text: #333333;
+            --text-light: #757575;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--text);
+            padding-bottom: 70px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            color: var(--white);
+            padding: 15px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-left: 8px;
+            font-size: 1.5rem;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .logo-main {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            opacity: 0.9;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .header-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .container {
+            margin-top: 70px;
+            padding: 15px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .search-bar {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 12px 20px;
+            margin: 10px 0 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            margin-right: 10px;
+            font-size: 1rem;
+            background: transparent;
+        }
+        
+        .banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), #4CAF50;
+            height: 150px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .banner h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0 15px;
+        }
+        
+        .section-title h2 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            position: relative;
+            padding-right: 15px;
+        }
+        
+        .section-title h2::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            margin: 15px 0;
+            padding-bottom: 10px;
+            gap: 12px;
+        }
+        
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .category {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            min-width: 100px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        
+        .category-icon {
+            background: var(--light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .category.active {
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            color: var(--white);
+        }
+        
+        .category.active .category-icon {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .product-image {
+            height: 150px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            height: 40px;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+        
+        .product-price {
+            color: var(--primary);
+            font-weight: bold;
+            margin: 5px 0;
+            font-size: 1.1rem;
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .product-detail {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .product-detail-image {
+            height: 250px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .product-detail-info {
+            padding: 20px;
+        }
+        
+        .product-detail-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .product-detail-description {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .cart-badge {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -5px;
+            right: 5px;
+        }
+        
+        .admin-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .products-list {
+            margin-top: 20px;
+        }
+        
+        .product-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px;
+        }
+        
+        .edit-btn {
+            color: var(--primary);
+        }
+        
+        .delete-btn {
+            color: #dc3545;
+        }
+        
+        .admin-form {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .no-products {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+        
+        .no-products i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .stock-info {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+        
+        .stock-low {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .simple-alert {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط العنوان -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <div class="logo-text">
+                <div class="logo-main">علي الأدوية الزراعية</div>
+                <div class="logo-sub">متجرك الزراعي المتكامل</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="header-icon" id="account-icon">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- الصفحة الرئيسية -->
+        <div class="page active" id="home-page">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="ابحث عن أدوية زراعية، بذور، معدات...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="banner">
+                <h2>عروض الموسم الجديد</h2>
+                <p>خصم يصل إلى 30% على المبيدات والأسمدة</p>
+            </div>
+            
+            <div class="section-title">
+                <h2>الأقسام</h2>
+            </div>
+            <div class="categories">
+                <div class="category active" data-category="all">
+                    <div class="category-icon"><i class="fas fa-th-large"></i></div>
+                    <span>الكل</span>
+                </div>
+                <div class="category" data-category="pesticides">
+                    <div class="category-icon"><i class="fas fa-spray-can"></i></div>
+                    <span>مبيدات</span>
+                </div>
+                <div class="category" data-category="fertilizers">
+                    <div class="category-icon"><i class="fas fa-vial"></i></div>
+                    <span>أسمدة</span>
+                </div>
+                <div class="category" data-category="seeds">
+                    <div class="category-icon"><i class="fas fa-seedling"></i></div>
+                    <span>بذور</span>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <h2>المنتجات الأكثر مبيعاً</h2>
+            </div>
+            
+            <div class="products" id="products-container">
+                <!-- سيتم تعبئتها تلقائياً -->
+            </div>
+        </div>
+        
+        <!-- صفحة تفاصيل المنتج -->
+        <div class="page" id="product-page">
+            <div class="back-button" id="back-from-product"><i class="fas fa-arrow-right"></i><span>العودة</span></div>
+            <div class="product-detail" id="product-detail"></div>
+        </div>
+        
+        <!-- صفحة السلة -->
+        <div class="page" id="cart-page">
+            <div class="back-button" id="back-from-cart"><i class="fas fa-arrow-right"></i><span>العودة</span></div>
+            <div class="section-title"><h2>سلة التسوق</h2></div>
+            <div id="cart-items"></div>
+            <div class="simple-alert" id="cart-message" style="display:none"></div>
+            <button class="admin-btn" id="checkout-btn" style="margin-top:20px;width:100%">إتمام الشراء</button>
+        </div>
+        
+        <!-- صفحة الحساب -->
+        <div class="page" id="account-page">
+            <div class="back-button" id="back-from-account"><i class="fas fa-arrow-right"></i><span>العودة</span></div>
+            <div class="admin-panel">
+                <div style="text-align:center;margin-bottom:20px">
+                    <div style="width:80px;height:80px;background:linear-gradient(135deg,#2E7D32,#4CAF50);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;color:white;font-size:2rem;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 id="user-name">حسابي</h2>
+                    <p id="user-role">مرحباً بك في متجر علي الأدوية الزراعية</p>
+                </div>
+                
+                <div id="account-menu">
+                    <!-- سيتم تعبئتها تلقائياً -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة تسجيل الدخول -->
+        <div class="page" id="login-page">
+            <div class="back-button" id="back-from-login"><i class="fas fa-arrow-right"></i><span>العودة</span></div>
+            <div class="section-title"><h2>تسجيل الدخول</h2></div>
+            <div class="admin-panel">
+                <div class="form-group">
+                    <label for="login-email">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">كلمة المرور</label>
+                    <input type="password" id="login-password" placeholder="أدخل كلمة المرور">
+                </div>
+                <button class="admin-btn" id="login-btn">تسجيل الدخول</button>
+                <div style="text-align:center;margin-top:15px">
+                    <p>ليس لديك حساب؟ <a href="#" id="register-link" style="color:#2E7D32;font-weight:bold">إنشاء حساب جديد</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة إدارة المنتجات -->
+        <div class="page" id="admin-products-page">
+            <div class="back-button" id="back-from-admin-products"><i class="fas fa-arrow-right"></i><span>العودة</span></div>
+            <div class="section-title"><h2>إدارة المنتجات</h2></div>
+            <div class="admin-panel">
+                <div class="admin-actions">
+                    <button class="admin-btn" id="add-product-btn">إضافة منتج جديد</button>
+                </div>
+                <div class="products-list" id="admin-products-list">
+                    <!-- سيتم تعبئتها تلقائياً -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة إضافة/تعديل منتج -->
+        <div class="page" id="product-form-page">
+            <div class="back-button" id="back-from-product-form"><i class="fas fa-arrow-right"></i><span>العودة</span></div>
+            <div class="section-title"><h2 id="product-form-title">إضافة منتج جديد</h2></div>
+            <div class="admin-form">
+                <div class="form-group">
+                    <label for="product-name">اسم المنتج</label>
+                    <input type="text" id="product-name" placeholder="أدخل اسم المنتج">
+                </div>
+                <div class="form-group">
+                    <label for="product-description">وصف المنتج</label>
+                    <textarea id="product-description" rows="3" placeholder="أدخل وصف المنتج"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">سعر المنتج (دينار)</label>
+                    <input type="number" id="product-price" placeholder="أدخل سعر المنتج">
+                </div>
+                <div class="form-group">
+                    <label for="product-stock">الكمية المتوفرة</label>
+                    <input type="number" id="product-stock" placeholder="أدخل الكمية المتوفرة" value="1">
+                </div>
+                <div class="form-group">
+                    <label for="product-category">القسم</label>
+                    <select id="product-category">
+                        <option value="pesticides">مبيدات</option>
+                        <option value="fertilizers">أسمدة</option>
+                        <option value="seeds">بذور</option>
+                        <option value="irrigation">مستلزمات ري</option>
+                        <option value="protection">معدات وقاية</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button class="admin-btn" id="save-product-btn">حفظ المنتج</button>
+                    <button class="admin-btn" style="background:#6c757d" id="cancel-product-btn">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- القائمة السفلية -->
+    <div class="bottom-nav">
+        <div class="nav-item active" id="home-nav"><i class="fas fa-home"></i><span>الرئيسية</span></div>
+        <div class="nav-item" id="cart-nav"><i class="fas fa-shopping-cart"></i><span>السلة</span><div class="cart-badge">0</div></div>
+        <div class="nav-item" id="account-nav"><i class="fas fa-user"></i><span>حسابي</span></div>
+    </div>
+
+    <script>
+        // بيانات بسيطة مخزنة محلياً
+        let products = JSON.parse(localStorage.getItem('farm_products')) || [
+            {
+                id: 1,
+                name: "مبيد فطري متخصص",
+                price: 45000,
+                stock: 50,
+                category: "pesticides",
+                image: "fas fa-spray-can",
+                description: "مبيد فطري فعال لمكافحة الأمراض الفطرية في أشجار الفاكهة.",
+                addedBy: 1
+            },
+            {
+                id: 2,
+                name: "سماد نباتات الزينة",
+                price: 30000,
+                stock: 30,
+                category: "fertilizers", 
+                image: "fas fa-vial",
+                description: "سماد متكامل يحتوي على جميع العناصر الغذائية الأساسية.",
+                addedBy: 1
+            }
+        ];
+
+        let users = JSON.parse(localStorage.getItem('farm_users')) || [
+            {
+                id: 1,
+                name: "مالك المتجر",
+                email: "flowhwhw4@gmail.com",
+                password: "owner123",
+                role: "owner"
+            }
+        ];
+
+        let currentUser = JSON.parse(localStorage.getItem('farm_currentUser')) || null;
+        let cart = JSON.parse(localStorage.getItem('farm_cart')) || [];
+        let editingProductId = null;
+
+        // حفظ البيانات
+        function saveData() {
+            localStorage.setItem('farm_products', JSON.stringify(products));
+            localStorage.setItem('farm_users', JSON.stringify(users));
+            localStorage.setItem('farm_currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('farm_cart', JSON.stringify(cart));
+        }
+
+        // عرض المنتجات
+        function renderProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <i class="${product.image}" style="font-size: 3rem; color: #4CAF50;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">${product.price.toLocaleString()} دينار</p>
+                        <div class="stock-info ${product.stock < 10 ? 'stock-low' : ''}">
+                            ${product.stock < 10 ? '⏳ متوفر عدد محدود' : '✓ متوفر'}
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                `;
+                productCard.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('add-to-cart')) {
+                        showProductPage(product);
+                    }
+                });
+                container.appendChild(productCard);
+            });
+        }
+
+        // عرض صفحة المنتج
+        function showProductPage(product) {
+            const productDetail = document.getElementById('product-detail');
+            productDetail.innerHTML = `
+                <div class="product-detail-image">
+                    <i class="${product.image}" style="font-size: 5rem; color: #4CAF50;"></i>
+                </div>
+                <div class="product-detail-info">
+                    <h2 class="product-detail-title">${product.name}</h2>
+                    <p class="product-detail-description">${product.description}</p>
+                    <p class="product-price" style="font-size: 1.5rem;">${product.price.toLocaleString()} دينار</p>
+                    <div class="stock-info ${product.stock < 10 ? 'stock-low' : ''}" style="font-size: 1.1rem;">
+                        <strong>الكمية المتوفرة:</strong> ${product.stock} وحدة
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(${product.id}); showPage('cart')" style="margin-top:20px">
+                        <i class="fas fa-cart-plus"></i> أضف إلى السلة
+                    </button>
+                </div>
+            `;
+            showPage('product');
+        }
+
+        // إضافة إلى السلة
+        function addToCart(productId) {
+            if (!currentUser) {
+                showPage('login');
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (product && product.stock > 0) {
+                cart.push(product);
+                product.stock--;
+                saveData();
+                updateCartBadge();
+                showMessage('تم إضافة المنتج إلى السلة', 'success');
+            } else {
+                showMessage('المنتج غير متوفر', 'error');
+            }
+        }
+
+        // تحديث عداد السلة
+        function updateCartBadge() {
+            document.querySelector('.cart-badge').textContent = cart.length;
+            renderCart();
+        }
+
+        // عرض السلة
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="no-products"><i class="fas fa-shopping-cart"></i><h3>سلة التسوق فارغة</h3></div>';
+                return;
+            }
+            
+            cart.forEach((product, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'product-item';
+                cartItem.innerHTML = `
+                    <div>
+                        <div style="font-weight: bold;">${product.name}</div>
+                        <div>${product.price.toLocaleString()} دينار</div>
+                    </div>
+                    <button class="action-btn delete-btn" onclick="removeFromCart(${index})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+        }
+
+        // إزالة من السلة
+        function removeFromCart(index) {
+            const product = cart[index];
+            // إعادة الكمية إلى المخزون
+            const originalProduct = products.find(p => p.id === product.id);
+            if (originalProduct) {
+                originalProduct.stock++;
+            }
+            cart.splice(index, 1);
+            saveData();
+            updateCartBadge();
+            showMessage('تم إزالة المنتج من السلة', 'success');
+        }
+
+        // تحميل إدارة المنتجات
+        function loadAdminProducts() {
+            const adminProductsList = document.getElementById('admin-products-list');
+            adminProductsList.innerHTML = '';
+            
+            if (!currentUser || currentUser.role !== 'owner') {
+                adminProductsList.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-lock"></i>
+                        <h3>عفواً، فقط المالك يستطيع إدارة المنتجات</h3>
+                    </div>
+                `;
+                return;
+            }
+            
+            const ownerProducts = products.filter(product => product.addedBy === currentUser.id);
+            
+            if (ownerProducts.length === 0) {
+                adminProductsList.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-box-open"></i>
+                        <h3>لا توجد منتجات مضافة حتى الآن</h3>
+                        <p>انقر على "إضافة منتج جديد" لبدء إضافة منتجات</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            ownerProducts.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.className = 'product-item';
+                productItem.innerHTML = `
+                    <div>
+                        <div style="font-weight: bold;">${product.name}</div>
+                        <div>${product.price.toLocaleString()} دينار</div>
+                        <div class="stock-info">المتوفر: ${product.stock} وحدة</div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn edit-btn" onclick="editProduct(${product.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteProduct(${product.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                adminProductsList.appendChild(productItem);
+            });
+        }
+
+        // تعديل منتج
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                editingProductId = productId;
+                document.getElementById('product-form-title').textContent = 'تعديل المنتج';
+                document.getElementById('product-name').value = product.name;
+                document.getElementById('product-description').value = product.description;
+                document.getElementById('product-price').value = product.price;
+                document.getElementById('product-stock').value = product.stock;
+                document.getElementById('product-category').value = product.category;
+                showPage('product-form');
+            }
+        }
+
+        // حذف منتج
+        function deleteProduct(productId) {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                products = products.filter(p => p.id !== productId);
+                saveData();
+                loadAdminProducts();
+                renderProducts();
+                showMessage('تم حذف المنتج بنجاح', 'success');
+            }
+        }
+
+        // حفظ منتج
+        function saveProduct() {
+            const name = document.getElementById('product-name').value;
+            const description = document.getElementById('product-description').value;
+            const price = parseInt(document.getElementById('product-price').value);
+            const stock = parseInt(document.getElementById('product-stock').value);
+            const category = document.getElementById('product-category').value;
+            
+            if (!name || !description || !price || !stock) {
+                showMessage('يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+            
+            if (editingProductId) {
+                // تعديل منتج موجود
+                const index = products.findIndex(p => p.id === editingProductId);
+                if (index !== -1) {
+                    products[index] = {
+                        ...products[index],
+                        name,
+                        description,
+                        price,
+                        stock,
+                        category
+                    };
+                }
+            } else {
+                // إضافة منتج جديد
+                const newProduct = {
+                    id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                    name,
+                    description,
+                    price,
+                    stock,
+                    category,
+                    image: getCategoryIcon(category),
+                    addedBy: currentUser.id
+                };
+                products.push(newProduct);
+            }
+            
+            saveData();
+            loadAdminProducts();
+            renderProducts();
+            showPage('admin-products');
+            showMessage(editingProductId ? 'تم تحديث المنتج بنجاح' : 'تم إضافة المنتج بنجاح', 'success');
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'pesticides': 'fas fa-spray-can',
+                'fertilizers': 'fas fa-vial',
+                'seeds': 'fas fa-seedling',
+                'irrigation': 'fas fa-tint',
+                'protection': 'fas fa-user-shield'
+            };
+            return icons[category] || 'fas fa-box';
+        }
+
+        // تسجيل الدخول
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showMessage('يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                saveData();
+                updateUI();
+                showPage('home');
+                showMessage(`مرحباً بعودتك، ${user.name}!`, 'success');
+            } else {
+                showMessage('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        // تحديث الواجهة
+        function updateUI() {
+            document.getElementById('user-name').textContent = currentUser ? currentUser.name : 'حسابي';
+            document.getElementById('user-role').textContent = currentUser && currentUser.role === 'owner' ? 'مالك المتجر' : 'مرحباً بك';
+            
+            const accountMenu = document.getElementById('account-menu');
+            if (currentUser) {
+                let menuHTML = '';
+                if (currentUser.role === 'owner') {
+                    menuHTML += `
+                        <div class="product-item" onclick="showPage('admin-products')" style="cursor:pointer">
+                            <span>إدارة المنتجات</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                    `;
+                }
+                menuHTML += `
+                    <div class="product-item" onclick="handleLogout()" style="cursor:pointer">
+                        <span>تسجيل الخروج</span>
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                `;
+                accountMenu.innerHTML = menuHTML;
+            } else {
+                accountMenu.innerHTML = `
+                    <div class="product-item" onclick="showPage('login')" style="cursor:pointer">
+                        <span>تسجيل الدخول</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                `;
+            }
+        }
+
+        // تسجيل الخروج
+        function handleLogout() {
+            currentUser = null;
+            saveData();
+            updateUI();
+            showPage('home');
+            showMessage('تم تسجيل الخروج بنجاح', 'success');
+        }
+
+        // عرض رسالة
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('cart-message');
+            messageDiv.textContent = message;
+            messageDiv.style.display = 'block';
+            messageDiv.style.background = type === 'success' ? '#4CAF50' : '#f44336';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // تغيير الصفحة
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName + '-page').classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(pageName + '-nav').classList.add('active');
+            
+            if (pageName === 'cart') renderCart();
+            if (pageName === 'admin-products') loadAdminProducts();
+        }
+
+        // أحداث عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // حفظ البيانات الأولية
+            saveData();
+            
+            // عرض المنتجات
+            renderProducts();
+            updateCartBadge();
+            updateUI();
+            
+            // إعداد الأحداث
+            document.getElementById('home-nav').addEventListener('click', () => showPage('home'));
+            document.getElementById('cart-nav').addEventListener('click', () => showPage('cart'));
+            document.getElementById('account-nav').addEventListener('click', () => {
+                if (currentUser) showPage('account');
+                else showPage('login');
+            });
+            document.getElementById('account-icon').addEventListener('click', () => {
+                if (currentUser) showPage('account');
+                else showPage('login');
+            });
+
+            document.getElementById('add-product-btn').addEventListener('click', () => {
+                if (!currentUser || currentUser.role !== 'owner') {
+                    showMessage('فقط المالك يستطيع إضافة المنتجات', 'error');
+                    return;
+                }
+                editingProductId = null;
+                document.getElementById('product-form-title').textContent = 'إضافة منتج جديد';
+                document.getElementById('product-name').value = '';
+                document.getElementById('product-description').value = '';
+                document.getElementById('product-price').value = '';
+                document.getElementById('product-stock').value = '1';
+                document.getElementById('product-category').value = 'pesticides';
+                showPage('product-form');
+            });
+
+            document.getElementById('save-product-btn').addEventListener('click', saveProduct);
+            document.getElementById('cancel-product-btn').addEventListener('click', () => showPage('admin-products'));
+            document.getElementById('login-btn').addEventListener('click', handleLogin);
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showMessage('سلة التسوق فارغة', 'error');
+                    return;
+                }
+                const total = cart.reduce((sum, product) => sum + product.price, 0);
+                showMessage(`تم إتمام الطلب بنجاح! المجموع: ${total.toLocaleString()} دينار`, 'success');
+                cart = [];
+                saveData();
+                updateCartBadge();
+                showPage('home');
+            });
+
+            // أزرار العودة
+            document.getElementById('back-from-product').addEventListener('click', () => showPage('home'));
+            document.getElementById('back-from-cart').addEventListener('click', () => showPage('home'));
+            document.getElementById('back-from-account').addEventListener('click', () => showPage('home'));
+            document.getElementById('back-from-login').addEventListener('click', () => showPage('home'));
+            document.getElementById('back-from-admin-products').addEventListener('click', () => showPage('account'));
+            document.getElementById('back-from-product-form').addEventListener('click', () => showPage('admin-products'));
+
+            // الأقسام
+            document.querySelectorAll('.category').forEach(category => {
+                category.addEventListener('click', function() {
+                    document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    renderProducts();
+                });
+            });
+
+            console.log('التطبيق جاهز للاستخدام!');
+        });
+
+        // بيانات تسجيل الدخول الافتراضية:
+        // البريد: flowhwhw4@gmail.com
+        // كلمة المرور: owner123
+    </script>
+</body>
+</html>
